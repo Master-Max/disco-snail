@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disco Snail: get any 3D model ready for mirror tiles</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <aside id="panel">
+      <header>
+        <h1>Disco Snail</h1>
+        <p>Turn any 3D model into a printable base for mirror-tile (disco-ball) stickers.
+          Everything runs in your browser; your model never leaves your computer.</p>
+      </header>
+
+      <section>
+        <label id="drop" for="file">
+          <strong>Drop a model here</strong> or click to choose<br />
+          <small>STL, OBJ, PLY, GLB or glTF. Units are taken as mm.</small>
+          <input id="file" type="file" accept=".stl,.obj,.ply,.glb,.gltf" hidden />
+        </label>
+        <button id="example" type="button" class="link">or try the example snail</button>
+        <p id="model-info" class="muted"></p>
+      </section>
+
+      <form id="settings">
+        <h2>Settings</h2>
+        <label>Tile size <span><input name="tile" type="number" value="10" min="1" step="0.5" /> mm</span></label>
+        <label>Grout gap <span><input name="grout" type="number" value="1" min="0" step="0.1" /> mm</span></label>
+        <label title="Largest gap under a tile your adhesive can bridge">Max glue gap
+          <span><input name="maxGap" type="number" value="0.5" min="0.05" step="0.05" /> mm</span></label>
+        <label title="Scale so the longest side is this many mm. Leave empty to keep the model's size.">Longest side
+          <span><input name="size" type="number" min="1" step="1" placeholder="keep" /> mm</span></label>
+        <label title="Rows start from the lowest point along this axis, like a hanging disco ball">Up axis
+          <span><select name="up"><option>z</option><option>y</option><option>x</option></select></span></label>
+        <label class="check"><input name="smooth" type="checkbox" checked /> Smooth bends that are too tight</label>
+        <label class="check"><input name="pads" type="checkbox" checked /> Print a flat pad under every tile</label>
+        <details>
+          <summary>Advanced</summary>
+          <label title="Drop tiles that would need a thicker pad">Max pad thickness
+            <span><input name="padLimit" type="number" min="0" step="0.1" placeholder="tile/4" /> mm</span></label>
+          <label title="Maximum triangle edge after refining">Resolution
+            <span><input name="resolution" type="number" min="0.2" step="0.1" placeholder="tile/3" /> mm</span></label>
+          <label>Smoothing iterations
+            <span><input name="smoothIterations" type="number" value="300" min="0" step="10" /></span></label>
+        </details>
+        <button id="run" type="submit" disabled>Make it disco</button>
+      </form>
+
+      <section id="status" hidden>
+        <div class="bar"><div id="bar"></div></div>
+        <p id="stage" class="muted"></p>
+      </section>
+
+      <section id="results" hidden>
+        <h2>Result</h2>
+        <dl id="stats"></dl>
+        <div class="downloads">
+          <button id="dl-stl" type="button">Download STL to print</button>
+          <button id="dl-csv" type="button" class="secondary">Tile list (CSV)</button>
+          <button id="dl-json" type="button" class="secondary">Report (JSON)</button>
+          <button id="dl-glb" type="button" class="secondary">Preview (GLB)</button>
+        </div>
+      </section>
+
+      <details id="log-box">
+        <summary>Log</summary>
+        <pre id="log"></pre>
+      </details>
+
+      <footer class="muted">
+        <a href="https://github.com/Master-Max/disco-snail">Source and command-line version</a>
+      </footer>
+    </aside>
+
+    <main id="view">
+      <div id="toggles">
+        <label><input id="show-tiles" type="checkbox" checked /> Tiles</label>
+        <label><input id="show-original" type="checkbox" /> Original model</label>
+      </div>
+      <p id="hint">Load a model to start. Drag to orbit, scroll to zoom.</p>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -4,3 +4,5 @@ __pycache__/
 out/
 build/
 examples/*.stl
+node_modules/
+web/dist/
