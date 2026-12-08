@@ -23,7 +23,30 @@ Give it an STL/OBJ/PLY/GLB and a tile size. It:
    and the grout lines stay recessed. Tiles that would need a pad thicker than a quarter
    tile (e.g. straddling a sharp edge) are left out.
 
-## Install
+## Use it in your browser
+
+**[master-max.github.io/disco-snail](https://master-max.github.io/disco-snail/)**: drop in a model, pick your
+tile size, see the tiles in 3D and download the STL to print. It all runs on your computer (nothing is
+uploaded), so it works offline once loaded and can be hosted anywhere as static files.
+
+![The web app with the example snail](docs/web-app.png)
+
+The site lives in [`web/`](web/): a JavaScript port of the same pipeline (cotan Laplacian, heat-method
+distance, curvature-limited smoothing, row layout, fit check, pads via the Manifold WASM library), run in a
+Web Worker and shown with three.js.
+
+```sh
+cd web
+npm install
+npm run dev      # local dev server
+npm test         # the Python test suite, ported
+npm run build    # static site in web/dist
+node scripts/run.mjs model.stl out.stl   # same pipeline from the command line
+```
+
+Pushing to `main` builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
+
+## Install the command-line version
 
 ```sh
 pip install -e .            # Python 3.10+
