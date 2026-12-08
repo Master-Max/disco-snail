@@ -44,7 +44,9 @@ npm run build    # static site in web/dist
 node scripts/run.mjs model.stl out.stl   # same pipeline from the command line
 ```
 
-Pushing to `main` builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
+Pushing to `main` builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`). This needs
+**Settings → Pages → Source** set to **GitHub Actions**: with "Deploy from a branch", GitHub serves this README
+instead, and `web/` as unbuilt source, which fails with `Failed to resolve module specifier "three"`.
 
 ## Install the command-line version
 

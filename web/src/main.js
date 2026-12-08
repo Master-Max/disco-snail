@@ -8,6 +8,7 @@ import { PLYLoader } from "three/examples/jsm/loaders/PLYLoader.js";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 
 const $ = (id) => document.getElementById(id);
+window.__discoStarted = true;
 
 // ---------- viewer ----------
 const view = $("view");

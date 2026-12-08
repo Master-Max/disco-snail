@@ -81,6 +81,17 @@
       </div>
       <p id="hint">Load a model to start. Drag to orbit, scroll to zoom.</p>
     </main>
+    <script>
+      // Never let a dropped file replace the page, even if the app fails to start.
+      for (const ev of ["dragover", "drop"]) window.addEventListener(ev, (e) => e.preventDefault());
+      // If the app can't start (e.g. this unbuilt source page is served directly), say so.
+      window.addEventListener("error", (e) => {
+        if (window.__discoStarted) return;
+        document.getElementById("hint").innerHTML =
+          '<span class="error">The app failed to load (' + (e.message || "unknown error") +
+          "). If you are hosting it, serve the built site (npm run build, then web/dist), not this folder.</span>";
+      });
+    </script>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
